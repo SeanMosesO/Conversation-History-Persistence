@@ -1,0 +1,5 @@
+## Persistence Strategy
+
+* **Chosen Strategy:** **Option A — Client-Side Persistence (`localStorage`)** via post-mount `useEffect` hydration in `ChatInterface.tsx`.
+* **Why This Choice:** MedBridge AI's current milestone prioritizes fast, frictionless clinical session continuity across hard page refreshes (`Ctrl+R` / `Cmd+R`) without requiring user authentication or external database provisioning. Keeping conversation payloads in `localStorage` also ensures sensitive clinical prompts remain local to the user's browser session during prototype evaluation.
+* **Trade-offs vs. Option B (Server-Side Persistence):** Compared to persisting messages in Postgres or Vercel KV keyed by `session_id`, `localStorage` does not support cross-device synchronization, centralized clinical audit logging, or multi-session history management, and is constrained by browser storage quotas (~5 MB) and manual cache clearing.
